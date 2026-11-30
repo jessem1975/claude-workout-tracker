@@ -647,6 +647,7 @@ const App = {
       onComplete: () => {
         if (Storage.getSettings().soundEnabled) AlertFX.beep();
         if (Storage.getSettings().vibrationEnabled) AlertFX.vibrate([400, 150, 400]);
+        this._notifyRestDone();
         banner.classList.add('rest-done');
         document.getElementById('rest-label').textContent = 'Rest done — go!';
         this._restHideTimeout = setTimeout(() => this._clearRestTimer(), 2500);
@@ -654,6 +655,21 @@ const App = {
     });
     document.getElementById('rest-label').textContent = 'Resting...';
     this.restTimer.start();
+  },
+
+  // A local notification mirrors to a paired Apple Watch the same way any
+  // other iPhone notification does — no server or push subscription needed.
+  _notifyRestDone() {
+    if (!Storage.getSettings().watchNotifications) return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then((reg) => {
+      reg.showNotification('Rest done', {
+        body: 'Time to start your next set.',
+        tag: 'wt-rest-done',
+        icon: 'icons/icon-192.png'
+      });
+    }).catch(() => {});
   },
 
   _clearRestTimer() {
@@ -825,6 +841,11 @@ const App = {
           <input type="checkbox" id="vibration" ${settings.vibrationEnabled ? 'checked' : ''}>
         </label>
         <label class="settings-row">
+          <span>Notify my Apple Watch when rest ends</span>
+          <input type="checkbox" id="watch-notifications" ${settings.watchNotifications ? 'checked' : ''}>
+        </label>
+        <p class="muted">Needs the app installed to your Home Screen and notifications allowed when asked. Your iPhone mirrors the alert to a paired Apple Watch automatically.</p>
+        <label class="settings-row">
           <span>Extra rest time (sec)</span>
           <input type="number" id="extra-rest" value="${settings.extraRestSec}" min="0" step="5">
         </label>
@@ -869,11 +890,30 @@ const App = {
         units: document.getElementById('units').value,
         soundEnabled: document.getElementById('sound').checked,
         vibrationEnabled: document.getElementById('vibration').checked,
-        extraRestSec: parseInt(document.getElementById('extra-rest').value, 10) || 0
+        extraRestSec: parseInt(document.getElementById('extra-rest').value, 10) || 0,
+        watchNotifications: document.getElementById('watch-notifications').checked
       });
     };
     ['units', 'sound', 'vibration', 'extra-rest'].forEach((id) => {
       document.getElementById(id).addEventListener('change', save);
+    });
+
+    const watchToggle = document.getElementById('watch-notifications');
+    watchToggle.addEventListener('change', async () => {
+      if (watchToggle.checked) {
+        if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+          alert("Your browser doesn't support notifications.");
+          watchToggle.checked = false;
+          return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          alert("Notifications weren't allowed, so this stays off. You can allow them in your iPhone's Settings app under Notifications → Workout Tracker, then try again.");
+          watchToggle.checked = false;
+          return;
+        }
+      }
+      save();
     });
     document.querySelectorAll('[data-plan-action]').forEach((btn) => {
       btn.addEventListener('click', () => {

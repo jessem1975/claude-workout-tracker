@@ -18,7 +18,8 @@ const DEFAULT_SETTINGS = {
   units: 'lb',
   soundEnabled: true,
   vibrationEnabled: true,
-  extraRestSec: 0
+  extraRestSec: 0,
+  watchNotifications: false
 };
 
 const Storage = {

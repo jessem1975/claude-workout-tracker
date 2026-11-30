@@ -70,7 +70,10 @@ worker caches the app shell).
 - **Timers:** logging a set auto-starts a rest timer (banner at the bottom,
   with +15s / skip controls, sound + vibration on completion, and a screen
   wake-lock so your phone doesn't sleep mid-workout). Time-based exercises get
-  an inline countdown timer for the hold/interval itself.
+  an inline countdown timer for the hold/interval itself. Turning on "Notify
+  my Apple Watch when rest ends" (Settings) fires a local notification when
+  rest finishes — no server involved, it's just a regular iOS notification,
+  which mirrors to a paired Apple Watch the same as any other app's alerts.
 - **Reference videos:** each exercise's detail page (tap "Details" on any
   exercise card, or "Watch form video") links to a real demonstration video
   from a reputable strength-coaching or physical-therapy source.
