@@ -49,6 +49,13 @@ const EXERCISES = {
     sets: 3, repRange: [8, 12], restSec: 90, increment: 5,
     caution: 'Neutral/close grip is easier on your shoulder than a wide pronated grip. Pull to the collarbone, not behind the neck.'
   },
+  // id kept as the imported Upper/Lower plan's original slug so this built-in
+  // entry replaces the standing/kneeling version without touching saved plans.
+  'one-arm-cable-lat-pulldown': {
+    id: 'one-arm-cable-lat-pulldown', name: 'Seated One-Arm Lat Pulldown', category: 'pull', type: 'weight',
+    sets: 3, repRange: [10, 12], restSec: 75, increment: 5,
+    caution: 'Reps per side, weaker side first. Thighs locked under the pad, torso still. Drive your elbow down toward your hip. Reach up only as far as your shoulder stays pain-free.'
+  },
   'seated-cable-row': {
     id: 'seated-cable-row', name: 'Seated Cable Row (neutral grip)', category: 'pull', type: 'weight',
     sets: 3, repRange: [8, 12], restSec: 90, increment: 5,
