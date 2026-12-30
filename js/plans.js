@@ -6,6 +6,22 @@
 const PLANS_KEY = 'wt_plans_v1';
 const ACTIVE_PLAN_KEY = 'wt_active_plan_v1';
 
+// Exercises replaced in every saved plan, old id -> new id. The new id gets
+// its own history, so weights from the old exercise don't carry over (use this
+// when the two aren't comparable). Logged history for the old id is kept.
+const EXERCISE_SWAPS = {
+  'kneeling-cable-crunch': 'weighted-floor-crunch'
+};
+function applyExerciseSwaps(plans) {
+  let changed = false;
+  plans.forEach((plan) => plan.days.forEach((day) => {
+    if (!day.exercises.some((id) => EXERCISE_SWAPS[id])) return;
+    day.exercises = [...new Set(day.exercises.map((id) => EXERCISE_SWAPS[id] || id))];
+    changed = true;
+  }));
+  return changed;
+}
+
 function slugify(str) {
   return String(str).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'plan';
 }
@@ -39,6 +55,7 @@ const Plans = {
       plans = [{ id: 'default', name: 'Default Plan', builtin: true, days: DEFAULT_PLAN_DAYS }];
       this._writeAll(plans);
     }
+    if (applyExerciseSwaps(plans)) this._writeAll(plans);
     if (!localStorage.getItem(ACTIVE_PLAN_KEY)) {
       localStorage.setItem(ACTIVE_PLAN_KEY, plans[0].id);
     }

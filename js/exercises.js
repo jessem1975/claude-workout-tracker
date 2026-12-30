@@ -150,6 +150,11 @@ const EXERCISES = {
     sets: 3, repRange: [8, 12], restSec: 45, increment: 0,
     caution: 'Reps per side. Keep low back flat on the floor the whole time.'
   },
+  'weighted-floor-crunch': {
+    id: 'weighted-floor-crunch', name: 'Weighted Floor Crunch', category: 'core', type: 'weight',
+    sets: 3, repRange: [12, 15], restSec: 60, increment: 5,
+    caution: 'Mat plus one dumbbell or plate held on your chest. Curl your ribs toward your hips, pause 1 second, lower slowly. Low back stays on the floor.'
+  },
   // id kept as the imported Upper/Lower plan's original slug so this
   // built-in entry (which EXERCISES wins over a same-id custom exercise)
   // swaps in as the Lower-day substitute without touching anyone's saved plan.

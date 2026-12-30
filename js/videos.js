@@ -27,6 +27,7 @@ const VIDEOS = {
   'wall-sit': { title: 'Wall Sit', url: 'https://www.youtube.com/shorts/H9Zt0qD2hy4', channel: null },
   'standing-calf-raise': { title: 'Standing Calf Raise', url: 'https://www.youtube.com/shorts/rsOLKY02m70', channel: null },
   'plank': { title: 'How to Do a Plank', url: 'https://www.youtube.com/shorts/hoeNgjheDHk', channel: 'Phil Daru' },
+  'weighted-floor-crunch': { title: 'Weighted Crunch', url: 'https://www.youtube.com/shorts/Yg6GsyZoqK0', channel: null },
   'side-plank': { title: 'Side Plank', url: 'https://www.youtube.com/shorts/WWPpxTrE0Uk', channel: null },
   'dead-bug': { title: 'Dead Bug Exercise Demonstration for Beginners', url: 'https://www.youtube.com/shorts/Bgn0OXKEX2o', channel: null },
   'bike-intervals': { title: 'HIIT Indoor Cycling Workout | 30 Minute Intervals', url: 'https://www.youtube.com/watch?v=ZiGE3-L4vyg', channel: 'GCN Training' },
