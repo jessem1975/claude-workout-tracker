@@ -12,11 +12,18 @@ const ACTIVE_PLAN_KEY = 'wt_active_plan_v1';
 const EXERCISE_SWAPS = {
   'kneeling-cable-crunch': 'weighted-floor-crunch'
 };
+// Exercises dropped from every saved plan with no replacement. Logged history
+// is kept.
+const REMOVED_EXERCISES = [
+  'cable-overhead-triceps-extension'
+];
 function applyExerciseSwaps(plans) {
   let changed = false;
   plans.forEach((plan) => plan.days.forEach((day) => {
-    if (!day.exercises.some((id) => EXERCISE_SWAPS[id])) return;
-    day.exercises = [...new Set(day.exercises.map((id) => EXERCISE_SWAPS[id] || id))];
+    if (!day.exercises.some((id) => EXERCISE_SWAPS[id] || REMOVED_EXERCISES.includes(id))) return;
+    day.exercises = [...new Set(day.exercises
+      .filter((id) => !REMOVED_EXERCISES.includes(id))
+      .map((id) => EXERCISE_SWAPS[id] || id))];
     changed = true;
   }));
   return changed;
